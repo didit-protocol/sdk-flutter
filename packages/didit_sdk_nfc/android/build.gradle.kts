@@ -1,7 +1,7 @@
 group = "me.didit.sdk.sdk_flutter"
 version = "1.0-SNAPSHOT"
 
-val diditSdkAndroidVersion = "4.15.6"
+val diditSdkAndroidVersion = "4.16.2"
 val diditSdkAndroidVariant = (
     rootProject.findProperty("diditSdkAndroidVariant")
         ?: findProperty("diditSdkAndroidVariant")
@@ -23,8 +23,8 @@ val diditSdkAndroidRepositoryUrl = (
         ?: findProperty("diditSdkAndroidRepositoryUrl")
     )?.toString()
 
-// Bank Link hand-off. The released native AAR (4.15.6) does not carry
-// `DiditSdk.presentBankLink` yet, so the
+// Bank Link hand-off. Bank Link is a preview in the native SDK and is not
+// switched on in this release yet, so the
 // plugin ships `src/bankLinkOff/kotlin`: a bridge that answers "unavailable" and
 // leaves Dart's BankLinkExit(failed) as the only visible effect. The real
 // hand-off in `src/bankLinkOn/kotlin` compiles against the AAR that carries Bank
