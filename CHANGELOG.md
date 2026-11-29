@@ -12,6 +12,8 @@ The native changes run inside the existing start-verification call and return th
 - Android: the flow follows the device's orientation. The SDK no longer declares a portrait lock that merged into your app's manifest.
 - Android: KYB company and key-people entries not submitted yet are kept when the device rotates.
 
+`startVerification` and `startVerificationWithWorkflow` are now single-flight, as in React Native: a repeated identical call while a verification is running gets the same result, and a different call resolves `VerificationFailed` ("A verification is already in progress.") without starting a second verification.
+
 New Dart API, not switched on yet: Bank Link (`DiditSdk.presentBankLink`, `resumeBankLink`, `handleBankLinkReturn`). It is a preview in the native SDKs, not yet supported in production apps. In this release `presentBankLink` settles as a `failed` exit, `resumeBankLink` returns `null` and `handleBankLinkReturn` answers `false`.
 
 
