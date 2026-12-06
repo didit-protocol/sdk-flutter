@@ -337,7 +337,13 @@ public class SdkFlutterPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
 
         var language: SupportedLanguage?
         if let code = dict["languageCode"] as? String {
-            language = SupportedLanguage.allCases.first { $0.code == code }
+            var normalized = code.replacingOccurrences(of: "_", with: "-").lowercased()
+            switch normalized {
+            case "iw": normalized = "he"
+            case "sr-me": normalized = SupportedLanguage.montenegrin.code.lowercased()
+            default: break
+            }
+            language = SupportedLanguage.allCases.first { $0.code.lowercased() == normalized }
         }
 
         let defaultDocumentCamera = Self.parseCameraLens(dict["defaultDocumentCamera"] as? String) ?? .back

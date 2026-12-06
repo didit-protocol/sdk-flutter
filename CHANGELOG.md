@@ -1,3 +1,7 @@
+## Unreleased
+
+- iOS verification accepts supported `languageCode` values regardless of case or hyphen versus underscore, including `EN`, `pt_BR`, `zh-cn`, and `ZH_TW`. Hebrew accepts `he` and `iw`, and Montenegrin accepts `cnr` and `sr-ME`. Empty and unsupported codes continue to use the native default.
+
 ## 4.16.2
 
 Pins the iOS and Android native SDKs exactly to 4.16.2 (from 4.15.6), which also brings the changes of native 4.16.0 and 4.16.1.
