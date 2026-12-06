@@ -357,7 +357,7 @@ final result = await DiditSdk.startVerification(
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `languageCode` | `String?` | Device locale | ISO 639-1 language code (e.g. `"en"`, `"fr"`, `"ar"`) |
+| `languageCode` | `String?` | Device locale | Supported SDK language code (e.g. `"en"`, `"he"`, `"pt-BR"`) |
 | `showLanguageSelector` | `bool` | `false` | Show the web-style language selector on the welcome screen |
 | `fontFamily` | `String?` | System font | Custom font family name |
 | `loggingEnabled` | `bool` | `false` | Enable SDK debug logging |
@@ -373,7 +373,9 @@ All fields are optional. If no config is provided, the SDK uses sensible default
 
 ### `languageCode`
 
-Sets the language for the entire verification UI. Pass an ISO 639-1 code (e.g. `"en"`, `"he"`, `"es"`, `"ar"`). If not set, the Flutter device locale is propagated into the verification session and the native SDK falls back to English when unsupported.
+Sets the language for the entire verification UI. Pass a supported SDK language code such as `en`, `he`, `pt-BR`, `zh-CN`, or `zh-TW`. Codes are case-insensitive, and underscores can replace hyphens, so `EN`, `pt_BR`, `zh-cn`, and `ZH_TW` also work. Hebrew accepts `he` and `iw`. Montenegrin accepts `cnr` and `sr-ME`.
+
+An empty or unsupported code such as `en-US` or `zh-Hans` leaves language selection to the native SDK. If you omit the option, Flutter forwards the device locale. The native SDK falls back to English when the device language is unsupported.
 
 ```dart
 // Force Hebrew

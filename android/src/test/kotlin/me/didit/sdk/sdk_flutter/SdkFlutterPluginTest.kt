@@ -112,6 +112,29 @@ internal class SdkFlutterPluginTest {
     }
 
     @Test
+    fun nativeLanguageLookup_matchesTheIosConfigurationContract() {
+        for (language in SupportedLanguage.entries) {
+            assertEquals(language, SupportedLanguage.fromCode(language.code), language.code)
+        }
+
+        val aliases = mapOf(
+            "pt_BR" to SupportedLanguage.PORTUGUESE_BRAZIL,
+            "EN" to SupportedLanguage.ENGLISH,
+            "zh-cn" to SupportedLanguage.CHINESE_SIMPLIFIED,
+            "ZH_TW" to SupportedLanguage.CHINESE_TRADITIONAL,
+            "iw" to SupportedLanguage.HEBREW,
+            "cnr" to SupportedLanguage.MONTENEGRIN,
+            "sr-ME" to SupportedLanguage.MONTENEGRIN
+        )
+        for ((code, language) in aliases) {
+            assertEquals(language, SupportedLanguage.fromCode(code), code)
+        }
+        for (code in listOf("", "en-US", "zh-Hans")) {
+            assertEquals(null, SupportedLanguage.fromCode(code), code)
+        }
+    }
+
+    @Test
     fun startVerificationWithWorkflow_passesWorkflowAndVendorDataToNative_thenOpensItsUi() {
         plugin.onMethodCall(
             MethodCall(
