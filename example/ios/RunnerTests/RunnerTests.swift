@@ -63,6 +63,34 @@ class RunnerTests: XCTestCase {
     XCTAssertEqual(configuration?.defaultDocumentCamera, .front)
   }
 
+  func testConfigurationResolvesExplicitLanguageCodes() throws {
+    for language in SupportedLanguage.allCases {
+      let configuration = try XCTUnwrap(plugin.parseConfiguration(["languageCode": language.code]))
+      XCTAssertEqual(configuration.languageLocale, language, language.code)
+    }
+
+    let aliases: [(String, SupportedLanguage)] = [
+      ("pt_BR", .portugueseBrazil),
+      ("EN", .english),
+      ("zh-cn", .chineseSimplified),
+      ("ZH_TW", .chineseTraditional),
+      ("iw", .hebrew),
+      ("sr-ME", .montenegrin),
+    ]
+    for (code, language) in aliases {
+      let configuration = try XCTUnwrap(plugin.parseConfiguration(["languageCode": code]))
+      XCTAssertEqual(configuration.languageLocale, language, code)
+    }
+  }
+
+  func testConfigurationLeavesLanguageUnsetForMissingOrUnsupportedCodes() throws {
+    XCTAssertNil(try XCTUnwrap(plugin.parseConfiguration([:])).languageLocale)
+    for code in ["", "en-US", "zh-Hans"] {
+      let configuration = try XCTUnwrap(plugin.parseConfiguration(["languageCode": code]))
+      XCTAssertNil(configuration.languageLocale, code)
+    }
+  }
+
   func testCompletedSessionReturnsItsIdAndFinalStatus() {
     let statuses: [(VerificationStatus, String)] = [
       (.approved, "Approved"),

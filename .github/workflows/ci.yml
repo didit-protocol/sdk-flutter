@@ -190,9 +190,23 @@ jobs:
           fi
 
   build-ios-example:
-    name: Example app builds (iOS)
+    name: ${{ matrix.variant == 'all' && 'Example app builds (iOS)' || format('Example app builds (iOS, {0})', matrix.package) }}
     runs-on: macos-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: didit_sdk
+            variant: all
+          - package: didit_sdk_core
+            variant: core
+          - package: didit_sdk_nfc
+            variant: nfc
+          - package: didit_sdk_autodetection
+            variant: autodetection
+    env:
+      DIDIT_SDK_IOS_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@v4
 
@@ -200,6 +214,17 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      # Each app resolves exactly one Flutter plugin, along with its native pod.
+      - name: Use the standalone variant in the example
+        if: matrix.variant != 'all'
+        working-directory: example
+        env:
+          SDK_PACKAGE: ${{ matrix.package }}
+        run: |
+          sed -i '' "s|^  didit_sdk:|  $SDK_PACKAGE:|; s|^    path: ../$|    path: ../packages/$SDK_PACKAGE|" pubspec.yaml
+          find lib -name '*.dart' -exec sed -i '' "s|package:didit_sdk/|package:$SDK_PACKAGE/|g" {} +
+          sed -i '' "s|^@testable import didit_sdk$|@testable import $SDK_PACKAGE|" ios/RunnerTests/RunnerTests.swift
 
       # Compiles the plugin's `import DiditSDK` against the RELEASED iOS
       # binaries (CocoaPods path) - the tripwire that would have caught the
@@ -233,6 +258,7 @@ jobs:
       # ends the flow through its own callback with retryBlocked, against a
       # stand-in for the verification API, and Dart checks the result.
       - name: Bridge test (iOS)
+        if: matrix.variant == 'all'
         run: bash tool/ios_bridge_test.sh
 
   # didit_auth has no example app of its own. These two jobs generate a throwaway
