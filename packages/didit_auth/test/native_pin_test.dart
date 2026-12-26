@@ -2,12 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// The native release is pinned in the Android build, the iOS podspec and the
-/// Swift package manifest. They must name the same release.
 void main() {
+  const androidVersion = '4.18.0';
+  const iosVersion = '4.18.1';
+
   String read(String path) => File(path).readAsStringSync();
 
-  test('Android, CocoaPods and Swift Package Manager pin one release', () {
+  test('native pins match the release for each platform', () {
     final android = RegExp(
       r'val diditAuthNativeVersion = "([^"]+)"',
     ).firstMatch(read('android/build.gradle.kts'))?.group(1);
@@ -18,16 +19,24 @@ void main() {
       r'exact: "([^"]+)"',
     ).firstMatch(read('ios/didit_auth/Package.swift'))?.group(1);
 
-    expect(android, isNotNull);
-    expect(podspec, android);
-    expect(swiftPackage, android);
+    expect(android, androidVersion);
+    expect(podspec, iosVersion);
+    expect(swiftPackage, iosVersion);
   });
 
-  test('the README names the pinned release', () {
-    final pin = RegExp(
-      r'val diditAuthNativeVersion = "([^"]+)"',
-    ).firstMatch(read('android/build.gradle.kts'))!.group(1);
+  test('the plugin requires Auth when the app selects a verification pod', () {
+    final podspec = read('ios/didit_auth.podspec');
+    expect(
+      podspec.contains(
+        "s.dependency 'DiditSDK/Auth', didit_auth_native_version",
+      ),
+      isTrue,
+    );
+  });
 
-    expect(read('README.md'), contains('sdk-ios/$pin/DiditSDK.podspec'));
+  test('the README names both native releases', () {
+    final readme = read('README.md');
+    expect(readme.contains('me.didit:didit-auth:$androidVersion`'), isTrue);
+    expect(readme.contains('sdk-ios/$iosVersion/DiditSDK.podspec'), isTrue);
   });
 }

@@ -1,7 +1,7 @@
 name: Release didit_auth
 
-# didit_auth has its own version, unlike the didit_sdk packages that share the
-# native SDK's version and release together (release.yml, tags v*). A tag
+# didit_auth has its own version, unlike the didit_sdk packages that share a
+# Flutter version and release together (release.yml, tags v*). A tag
 # didit_auth-v<version> releases only it. The tag does not match release.yml's
 # v* trigger.
 on:
