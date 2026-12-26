@@ -3,32 +3,30 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const android = '4.18.0';
-  const ios = '4.18.1';
+  const androidVersion = '4.18.0';
+  const iosVersion = '4.18.1';
 
   String read(String path) => File(path).readAsStringSync();
 
-  test('Gradle pins the Android release', () {
-    expect(
-      read('android/build.gradle.kts'),
-      contains('val diditAuthNativeVersion = "$android"'),
-    );
-  });
+  test('native pins match the release for each platform', () {
+    final android = RegExp(
+      r'val diditAuthNativeVersion = "([^"]+)"',
+    ).firstMatch(read('android/build.gradle.kts'))?.group(1);
+    final podspec = RegExp(
+      r"didit_auth_native_version = '([^']+)'",
+    ).firstMatch(read('ios/didit_auth.podspec'))?.group(1);
+    final swiftPackage = RegExp(
+      r'exact: "([^"]+)"',
+    ).firstMatch(read('ios/didit_auth/Package.swift'))?.group(1);
 
-  test('CocoaPods and Swift Package Manager pin the same iOS release', () {
-    expect(
-      read('ios/didit_auth.podspec'),
-      contains("didit_auth_native_version = '$ios'"),
-    );
-    expect(
-      read('ios/didit_auth/Package.swift'),
-      contains('sdk-ios.git", exact: "$ios"'),
-    );
+    expect(android, androidVersion);
+    expect(podspec, iosVersion);
+    expect(swiftPackage, iosVersion);
   });
 
   test('the README names both native releases', () {
     final readme = read('README.md');
-    expect(readme, contains('me.didit:didit-auth:$android`'));
-    expect(readme, contains('sdk-ios/$ios/DiditSDK.podspec'));
+    expect(readme.contains('me.didit:didit-auth:$androidVersion`'), isTrue);
+    expect(readme.contains('sdk-ios/$iosVersion/DiditSDK.podspec'), isTrue);
   });
 }
