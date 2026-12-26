@@ -24,11 +24,11 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
 
 SPEC CHECKSUMS:
-  didit_sdk: 6abf83034f57ef560578165d059e7de0df2ac5a1
-  DiditSDK: 8b81bfda10b64322ce3e649da7ec3c3d0f9352ff
+  didit_sdk: 82e46cc64647216ad2eed3e5f6c6617c9db0e67f
+  DiditSDK: cdf113009a741f0dc1eab93cfec77fc865b5138f
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
 
-PODFILE CHECKSUM: 225720bd91b772ad31de2cea145f8e89b164cb71
+PODFILE CHECKSUM: 05235bbf1d3b68fe5647a00c1e114ee63333345c
 
 COCOAPODS: 1.16.2
