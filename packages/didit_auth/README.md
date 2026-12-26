@@ -65,7 +65,7 @@ target 'Runner' do
 end
 ```
 
-With `didit_sdk` in the same app, keep its `DiditSDK/...` line from the `didit_sdk` README; `DiditSDK/Auth` is part of every variant, so you do not add a second line.
+If your app also uses a verification package, keep its `DiditSDK/...` line in the Podfile and omit the `DiditSDK/Auth` line above. The `didit_auth` plugin already declares the Auth subspec, so CocoaPods only needs the podspec URL once.
 
 ## Use
 

@@ -24,6 +24,16 @@ void main() {
     expect(swiftPackage, iosVersion);
   });
 
+  test('the plugin requires Auth when the app selects a verification pod', () {
+    final podspec = read('ios/didit_auth.podspec');
+    expect(
+      podspec.contains(
+        "s.dependency 'DiditSDK/Auth', didit_auth_native_version",
+      ),
+      isTrue,
+    );
+  });
+
   test('the README names both native releases', () {
     final readme = read('README.md');
     expect(readme.contains('me.didit:didit-auth:$androidVersion`'), isTrue);
