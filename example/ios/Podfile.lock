@@ -1,5 +1,5 @@
 PODS:
-  - didit_sdk (4.18.1):
+  - didit_sdk (4.18.2):
     - DiditSDK/All (= 4.18.1)
     - Flutter
   - DiditSDK/All (4.18.1)

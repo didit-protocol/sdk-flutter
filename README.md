@@ -10,7 +10,7 @@ A Flutter plugin for Didit Identity Verification. Wraps the native iOS and Andro
 | Dart | 3.11+ |
 | iOS | 13.0+ (`all`/`nfc` variants require 15.0+) |
 | Android | API 23+ (6.0 Marshmallow) |
-| Android build toolchain | Kotlin 2.1.10+, Android Gradle Plugin 8.6.0+, Gradle 8.7+, JDK 17 (required by the native 4.16.2 artifacts) |
+| Android build toolchain | Kotlin 2.1.10+, Android Gradle Plugin 8.6.0+, Gradle 8.7+, JDK 17 |
 
 ## Installation
 
@@ -18,7 +18,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  didit_sdk: ^4.18.1
+  didit_sdk: ^4.18.2
 ```
 
 Then run:
@@ -48,12 +48,12 @@ On iOS this works under both Swift Package Manager and CocoaPods; on Android the
 
 Didit Authentication (end-user sign-up and sign-in on the hosted Didit page, passkeys, sessions in the Keychain or Android Keystore, sign-out and step-ups) is a separate package in this repository, with its own version:
 
-| Package | Purpose | Native module | Version |
+| Package | Purpose | Native module | Flutter version |
 |---------|---------|---------------|---------|
-| `didit_sdk` (and its variants above) | Identity verification | `DiditSDK` / `me.didit:didit-sdk` | Shares the native SDK version |
-| [`didit_auth`](packages/didit_auth) | Authentication | `DiditSDK/Auth` / `me.didit:didit-auth` | Own version, pinned to the same native release |
+| `didit_sdk` (and its variants above) | Identity verification | `DiditSDK` / `me.didit:didit-sdk` | 4.18.2 |
+| [`didit_auth`](packages/didit_auth) | Authentication | `DiditSDK/Auth` / `me.didit:didit-auth` | 0.1.2 |
 
-Both can be installed in one app.
+Both packages pin Android 4.18.0 and iOS 4.18.1, so you can install them in the same app.
 
 ### iOS Setup
 
@@ -74,7 +74,7 @@ To use a smaller native SDK variant, depend on the matching variant package inst
 
 ```yaml
 dependencies:
-  didit_sdk_core: ^4.18.1 # or didit_sdk_autodetection / didit_sdk_nfc
+  didit_sdk_core: ^4.18.2 # or didit_sdk_autodetection / didit_sdk_nfc
 ```
 
 The `core` and `autodetection` variants allow an iOS 13.0 deployment target; `nfc` requires 15.0+ like the default.

@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'didit_sdk_core'
-  s.version          = '4.18.1'
+  s.version          = '4.18.2'
   s.summary          = 'Didit Identity Verification SDK for Flutter - core variant'
   s.description      = <<-DESC
 Didit identity verification Flutter plugin pinned to the DiditSDK/Core native SDK

@@ -1,3 +1,9 @@
+## 0.1.2
+
+Pins native DiditAuth to Android 4.18.0 and iOS 4.18.1, matching the verification packages at 4.18.2.
+Both platforms now add the `X-Didit-Signals` header to authentication requests automatically. The Dart API is unchanged.
+
+
 ## 0.1.1
 
 Pins the native Didit SDK to 4.15.1 (`me.didit:didit-auth` and `DiditSDK/Auth`, or the `DiditAuth` Swift package product), so the package resolves in the same app as `didit_sdk` 4.15.1.
