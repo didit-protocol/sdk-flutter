@@ -1,6 +1,8 @@
 ## 4.18.2
 
-All four verification packages now use Android 4.18.0 (up from 4.16.2) and keep iOS 4.18.1. The Dart API is unchanged.
+All four verification packages use iOS 4.18.2 and Android 4.18.1.
+The camera moves more smoothly between steps and takes clearer document photos.
+The Dart API is unchanged.
 
 - Android shows biometric consent on one screen with a link to the policy and no checkbox.
 - After the front of a two-sided document is accepted, Back no longer returns to front capture. For Russian internal passports, the second capture asks for the page with the issue date.
