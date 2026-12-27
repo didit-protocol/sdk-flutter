@@ -53,7 +53,7 @@ Didit Authentication (end-user sign-up and sign-in on the hosted Didit page, pas
 | `didit_sdk` (and its variants above) | Identity verification | `DiditSDK` / `me.didit:didit-sdk` | 4.18.2 |
 | [`didit_auth`](packages/didit_auth) | Authentication | `DiditSDK/Auth` / `me.didit:didit-auth` | 0.1.2 |
 
-Both packages pin Android 4.18.0 and iOS 4.18.1, so you can install them in the same app.
+Both packages pin Android 4.18.1 and iOS 4.18.2, so you can install them in the same app.
 
 ### iOS Setup
 
@@ -105,7 +105,7 @@ didit_sdk_ios_pod = case $DiditSdkIosVariant
                       raise "Invalid $DiditSdkIosVariant '#{$DiditSdkIosVariant}'. Supported values: all, core, autodetection, nfc."
                     end
 didit_sdk_ios_pod += '-Location' if $DiditSdkIosLocationEnabled # only for workflows with a Location step
-didit_sdk_ios_podspec = 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec'
+didit_sdk_ios_podspec = 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec'
 
 target 'Runner' do
   use_frameworks!
