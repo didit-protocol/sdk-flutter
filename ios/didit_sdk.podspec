@@ -38,7 +38,7 @@ with document scanning, NFC passport reading, and liveness detection.
   # its -Location twin (All-Location, Core-Location, NFC-Location).
   didit_sdk_ios_location = (defined?($DiditSdkIosLocationEnabled) && !$DiditSdkIosLocationEnabled.nil? ? $DiditSdkIosLocationEnabled : ENV.fetch('DIDIT_SDK_IOS_LOCATION_ENABLED', 'false')).to_s.downcase == 'true'
   didit_sdk_ios_pod += '-Location' if didit_sdk_ios_location
-  s.dependency didit_sdk_ios_pod, '4.18.1'
+  s.dependency didit_sdk_ios_pod, '4.18.2'
 
   s.platform = :ios, '13.0'
   s.static_framework = true

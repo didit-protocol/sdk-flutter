@@ -20,7 +20,7 @@ variant (identical to didit_sdk_core). Generated from didit_sdk.
   # through $DiditSdkIosLocationEnabled (or DIDIT_SDK_IOS_LOCATION_ENABLED=true),
   # which swaps the subspec for its -Location twin (DiditSDK/Core-Location).
   didit_sdk_ios_location = (defined?($DiditSdkIosLocationEnabled) && !$DiditSdkIosLocationEnabled.nil? ? $DiditSdkIosLocationEnabled : ENV.fetch('DIDIT_SDK_IOS_LOCATION_ENABLED', 'false')).to_s.downcase == 'true'
-  s.dependency "DiditSDK/Core#{'-Location' if didit_sdk_ios_location}", '4.18.1'
+  s.dependency "DiditSDK/Core#{'-Location' if didit_sdk_ios_location}", '4.18.2'
 
   s.platform = :ios, '13.0'
   s.static_framework = true
