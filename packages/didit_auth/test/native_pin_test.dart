@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const androidVersion = '4.18.1';
-  const iosVersion = '4.18.2';
+  const androidVersion = '4.19.0';
+  const iosVersion = '4.19.0';
 
   String read(String path) => File(path).readAsStringSync();
 
