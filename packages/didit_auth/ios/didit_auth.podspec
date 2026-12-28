@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'didit_auth'
-  s.version          = '0.1.2'
+  s.version          = '0.1.3'
   s.summary          = 'Didit Authentication for Flutter'
   s.description      = <<-DESC
 Flutter plugin wrapping native DiditAuth: hosted sign-in with PKCE, passkeys,
@@ -15,7 +15,7 @@ sessions in the Keychain, sign-out and step-ups.
   s.dependency 'Flutter'
 
   # Match didit_auth/Package.swift and the host's Podfile (see README).
-  didit_auth_native_version = '4.18.2'
+  didit_auth_native_version = '4.19.0'
   s.dependency 'DiditSDK/Auth', didit_auth_native_version
 
   # DiditAuth needs iOS 15; its hosted pages need 17.4 at run time and fail
