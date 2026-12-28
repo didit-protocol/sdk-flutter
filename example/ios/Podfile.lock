@@ -1,15 +1,15 @@
 PODS:
-  - didit_sdk (4.18.2):
-    - DiditSDK/All (= 4.18.2)
+  - didit_sdk (4.19.0):
+    - DiditSDK/All (= 4.19.0)
     - Flutter
-  - DiditSDK/All (4.18.2)
+  - DiditSDK/All (4.19.0)
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
 
 DEPENDENCIES:
   - didit_sdk (from `.symlinks/plugins/didit_sdk/ios`)
-  - DiditSDK/All (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec`)
+  - DiditSDK/All (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.0/DiditSDK.podspec`)
   - Flutter (from `Flutter`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
 
@@ -17,7 +17,7 @@ EXTERNAL SOURCES:
   didit_sdk:
     :path: ".symlinks/plugins/didit_sdk/ios"
   DiditSDK:
-    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec
+    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.0/DiditSDK.podspec
   Flutter:
     :path: Flutter
   integration_test:
@@ -25,7 +25,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   didit_sdk: 8128dc520d6ee9ac2dc4b1fb4cc2e128f4a42876
-  DiditSDK: c3ab52abb26737b4fc7911404193950b98068c49
+  DiditSDK: 389f594a1817918984987708dc35582a68ee951d
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
 
