@@ -563,6 +563,8 @@ Events carry ids only: never a name, a token, an email or an account number. A n
 
 ## Verification Results
 
+> **The result in the app is only for the screen.** Grant access only on your server, after the signed [webhook](https://docs.didit.me/integration/webhooks) or a server call to the Didit API confirms the status.
+
 Both `startVerification` and `startVerificationWithWorkflow` return a `Future<VerificationResult>`. The result is a sealed class — use pattern matching to determine the outcome.
 
 ### Result Types
@@ -612,7 +614,7 @@ Future<void> verify(String token) async {
       switch (session.status) {
         case VerificationStatus.approved:
           print('Approved! Session: ${session.sessionId}');
-          // User is verified — grant access
+          // Show the outcome. Grant access on your server, not here
         case VerificationStatus.pending:
           print('Under review. Session: ${session.sessionId}');
           // Show "verification in progress" UI
