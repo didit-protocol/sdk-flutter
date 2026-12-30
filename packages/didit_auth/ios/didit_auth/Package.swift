@@ -14,7 +14,7 @@ let package = Package(
     ],
     dependencies: [
         // Match the iOS release in didit_auth.podspec.
-        .package(url: "https://github.com/didit-protocol/sdk-ios.git", exact: "4.19.0")
+        .package(url: "https://github.com/didit-protocol/sdk-ios.git", exact: "4.19.1")
     ],
     targets: [
         .target(

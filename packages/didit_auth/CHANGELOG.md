@@ -1,3 +1,8 @@
+## 0.1.4
+
+The authentication package uses iOS 4.19.1 and Android 4.19.1 to match the verification packages at 4.19.1. The Dart API is unchanged.
+
+
 ## 0.1.3
 
 The authentication package now uses iOS 4.19.0 and Android 4.19.0, matching the verification packages at 4.19.0.
