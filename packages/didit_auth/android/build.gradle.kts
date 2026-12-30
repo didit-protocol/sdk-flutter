@@ -2,7 +2,7 @@ group = "me.didit.auth.flutter"
 version = "1.0-SNAPSHOT"
 
 // Android and iOS release independently. See test/native_pin_test.dart.
-val diditAuthNativeVersion = "4.19.0"
+val diditAuthNativeVersion = "4.19.1"
 
 buildscript {
     val kotlinVersion = "2.2.20"
