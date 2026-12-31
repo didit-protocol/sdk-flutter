@@ -31,6 +31,7 @@ android {
 
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        selected?.let { testInstrumentationRunnerArguments["exampleLocales"] = it }
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "me.didit.sdk.sdk_flutter_example"
         // You can update the following values to match your application needs.
@@ -79,7 +80,9 @@ tasks.register("checkLocaleFilters") {
             check(filters == expected) { "$input produced $filters instead of $expected" }
         }
         verify(emptySet())
-        verify(setOf("en", "fr", "iw", "in"))
+        verify(setOf("en", "fr"))
+        verify(setOf("iw", "in"))
+        verify(setOf("he-rIL", "id-rID", "hi"))
         verify(setOf("en", "he"), setOf("en", "he", "iw"))
         verify(setOf("id"), setOf("id", "in"))
         verify(setOf("he", "iw", "id"), setOf("he", "iw", "id", "in"))
