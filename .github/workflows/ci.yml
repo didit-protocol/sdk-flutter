@@ -127,6 +127,10 @@ jobs:
         working-directory: example/android
         run: ./gradlew :didit_sdk:testDebugUnitTest :app:checkLocaleFilters
 
+      - name: Check test APK builds against the debug app
+        working-directory: example/android
+        run: ./gradlew :app:assembleDebugAndroidTest
+
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
