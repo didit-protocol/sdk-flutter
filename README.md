@@ -385,6 +385,25 @@ await DiditSdk.startVerification(token, config: DiditConfig(languageCode: 'he'))
 await DiditSdk.startVerification(token);
 ```
 
+#### Android locale filters
+
+Keep using `he` and `id` in Dart. If your app packages all languages, leave it unfiltered. If it filters languages, Android needs `iw` alongside `he` and `in` alongside `id`. Otherwise the verification text can fall back to English even when the layout is right to left.
+
+All Flutter variants are Android libraries. The app can finalize its filters before the library is configured, so the plugin leaves them alone. In `android/app/build.gradle.kts`, extend your existing filter after selecting the languages (Android Gradle Plugin 8.8+):
+
+```kotlin
+android {
+    androidResources {
+        if ("he" in localeFilters) localeFilters.add("iw")
+        if ("id" in localeFilters) localeFilters.add("in")
+    }
+}
+```
+
+If you use `resourceConfigurations` or `resConfigs`, add the matching pairs directly to that list in the same default config or flavor. For example, change `resConfigs "en", "he"` to `resConfigs "en", "he", "iw"`. For generated builds, edit the source of the filter and check the final APK in APK Analyzer.
+
+Android SDK 4.19.0 includes Hebrew `values-iw` but lacks Indonesian `values-in`. Keeping `in` only helps once the native dependency ships those resources.
+
 ### `showLanguageSelector`
 
 Set this to `true` to let users change the verification language from the welcome screen. The selector is hidden by default.

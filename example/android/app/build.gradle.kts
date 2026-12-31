@@ -7,6 +7,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+fun MutableSet<String>.keepAndroidAliases() {
+    if ("he" in this) add("iw")
+    if ("id" in this) add("in")
+}
+
 android {
     namespace = "me.didit.sdk.sdk_flutter_example"
     compileSdk = flutter.compileSdkVersion
@@ -17,7 +22,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Opt in with -PexampleLocales=en,he. Normal example builds keep every locale.
+    val selected = providers.gradleProperty("exampleLocales").orNull
+    androidResources {
+        selected?.split(",")?.filter { it.isNotBlank() }?.let { localeFilters.addAll(it) }
+        localeFilters.keepAndroidAliases()
+    }
+
     defaultConfig {
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "me.didit.sdk.sdk_flutter_example"
         // You can update the following values to match your application needs.
@@ -54,5 +67,21 @@ flutter {
 }
 
 dependencies {
+    androidTestImplementation("androidx.test:runner:1.6.2")
     implementation("androidx.appcompat:appcompat:1.6.1")
+}
+
+tasks.register("checkLocaleFilters") {
+    doLast {
+        fun verify(input: Set<String>, expected: Set<String> = input) {
+            val filters = input.toMutableSet()
+            repeat(2) { filters.keepAndroidAliases() }
+            check(filters == expected) { "$input produced $filters instead of $expected" }
+        }
+        verify(emptySet())
+        verify(setOf("en", "fr", "iw", "in"))
+        verify(setOf("en", "he"), setOf("en", "he", "iw"))
+        verify(setOf("id"), setOf("id", "in"))
+        verify(setOf("he", "iw", "id"), setOf("he", "iw", "id", "in"))
+    }
 }

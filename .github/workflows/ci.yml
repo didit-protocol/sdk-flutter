@@ -125,7 +125,7 @@ jobs:
       # native AAR, inside the Gradle project the build above generated.
       - name: Plugin unit tests (Android)
         working-directory: example/android
-        run: ./gradlew :didit_sdk:testDebugUnitTest
+        run: ./gradlew :didit_sdk:testDebugUnitTest :app:checkLocaleFilters
 
   build-android-example-agp9:
     name: Example app builds (Android, AGP 9 built-in Kotlin)
