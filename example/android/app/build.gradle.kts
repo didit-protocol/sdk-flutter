@@ -68,7 +68,11 @@ flutter {
 }
 
 dependencies {
-    androidTestImplementation("androidx.test:runner:1.6.2")
+    // Flutter integration_test brings an older runner into the debug app.
+    // AGP requires the test APK to use the same version as the app.
+    val runner = "androidx.test:runner:1.6.2"
+    debugImplementation(runner)
+    androidTestImplementation(runner)
     implementation("androidx.appcompat:appcompat:1.6.1")
 }
 
