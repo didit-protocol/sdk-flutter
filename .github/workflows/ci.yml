@@ -142,6 +142,7 @@ jobs:
           script: |
             ./gradlew :app:connectedDebugAndroidTest
             ./gradlew :app:connectedDebugAndroidTest -PexampleLocales=en,he
+            ./gradlew :app:connectedDebugAndroidTest -PexampleLocales=en,fr
 
   build-android-example-agp9:
     name: Example app builds (Android, AGP 9 built-in Kotlin)

@@ -20,16 +20,23 @@ class LocaleResourcesTest {
             }
         ).resources
 
+        val selected = InstrumentationRegistry.getArguments().getString("exampleLocales")
+            .orEmpty().split(",").filter { it.isNotBlank() }
+        val english = localized("en").getString(title)
         val hebrew = localized("he")
-        assertEquals("אמת את זהותך", hebrew.getString(title))
+        if (selected.isEmpty() || "he" in selected || "iw" in selected) {
+            assertEquals("אמת את זהותך", hebrew.getString(title))
+        } else {
+            assertEquals(english, hebrew.getString(title))
+        }
         assertEquals(View.LAYOUT_DIRECTION_RTL, hebrew.configuration.layoutDirection)
 
-        // An ignored filter would also pass the Hebrew assertions.
-        val english = localized("en").getString(title)
+        // An ignored filter would also pass the Hebrew assertions for en,he.
         val spanish = localized("es").getString(title)
-        when (InstrumentationRegistry.getArguments().getString("exampleLocales")) {
-            "en,he" -> assertEquals(english, spanish)
-            "", null -> assertNotEquals(english, spanish)
+        if (selected.isEmpty() || "es" in selected) {
+            assertNotEquals(english, spanish)
+        } else {
+            assertEquals(english, spanish)
         }
     }
 }

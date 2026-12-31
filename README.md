@@ -402,7 +402,7 @@ android {
 
 If you use `resourceConfigurations` or `resConfigs`, add the matching pairs directly to that list in the same default config or flavor. For example, change `resConfigs "en", "he"` to `resConfigs "en", "he", "iw"`. For generated builds, edit the source of the filter and check the final APK in APK Analyzer.
 
-Android SDK 4.19.0 includes Hebrew `values-iw` but lacks Indonesian `values-in`. Keeping `in` only helps once the native dependency ships those resources.
+Android SDK 4.19.0 includes Hebrew `values-iw` but lacks Indonesian `values-in`. Keeping `in` only helps once the native dependency ships those resources. On this version, pass `he` for Hebrew. Explicit `he-IL` requires a newer native SDK.
 
 ### `showLanguageSelector`
 
@@ -466,7 +466,7 @@ The SDK supports **54 languages**. If no language is specified, the SDK uses the
 | Hebrew | `he` | Swedish | `sv` |
 | Hindi | `hi` | Thai | `th` |
 | Hungarian | `hu` | Turkish | `tr` |
-| Indonesian | `id` | Ukrainian | `uk` |
+| Indonesian ([Android limitation](#android-locale-filters)) | `id` | Ukrainian | `uk` |
 | Italian | `it` | Uzbek | `uz` |
 | Japanese | `ja` | Vietnamese | `vi` |
 
