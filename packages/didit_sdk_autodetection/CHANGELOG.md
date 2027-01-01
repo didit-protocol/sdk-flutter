@@ -1,6 +1,6 @@
-## 4.19.1
+## 4.19.2
 
-All four verification packages use iOS 4.19.1 and Android 4.19.1. This update includes native camera fixes. The Dart API is unchanged.
+All four verification packages use iOS 4.19.2 and Android 4.19.2. This update includes native camera fixes. The Dart API is unchanged.
 
 If you also use `didit_auth`, upgrade it to 0.1.4 and rebuild your app.
 
