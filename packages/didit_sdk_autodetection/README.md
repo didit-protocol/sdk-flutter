@@ -15,7 +15,7 @@ Depend on exactly one of the `didit_sdk` packages:
 
 ```yaml
 dependencies:
-  didit_sdk_autodetection: ^4.19.0
+  didit_sdk_autodetection: ^4.19.2
 ```
 
 ```dart
