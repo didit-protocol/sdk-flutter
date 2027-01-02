@@ -18,7 +18,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  didit_sdk: ^4.19.2
+  didit_sdk: ^4.19.3
 ```
 
 Then run:
@@ -50,10 +50,10 @@ Didit Authentication (end-user sign-up and sign-in on the hosted Didit page, pas
 
 | Package | Purpose | Native module | Flutter version |
 |---------|---------|---------------|---------|
-| `didit_sdk` (and its variants above) | Identity verification | `DiditSDK` / `me.didit:didit-sdk` | 4.19.2 |
-| [`didit_auth`](packages/didit_auth) | Authentication | `DiditSDK/Auth` / `me.didit:didit-auth` | 0.1.4 |
+| `didit_sdk` (and its variants above) | Identity verification | `DiditSDK` / `me.didit:didit-sdk` | 4.19.3 |
+| [`didit_auth`](packages/didit_auth) | Authentication | `DiditSDK/Auth` / `me.didit:didit-auth` | 0.1.5 |
 
-Both packages pin Android 4.19.2 and iOS 4.19.2, so you can install them in the same app.
+Both packages pin Android 4.19.3 and iOS 4.19.3, so you can install them in the same app.
 
 ### iOS Setup
 
@@ -74,7 +74,7 @@ To use a smaller native SDK variant, depend on the matching variant package inst
 
 ```yaml
 dependencies:
-  didit_sdk_core: ^4.19.2 # or didit_sdk_autodetection / didit_sdk_nfc
+  didit_sdk_core: ^4.19.3 # or didit_sdk_autodetection / didit_sdk_nfc
 ```
 
 The `core` and `autodetection` variants allow an iOS 13.0 deployment target; `nfc` requires 15.0+ like the default.
@@ -105,7 +105,7 @@ didit_sdk_ios_pod = case $DiditSdkIosVariant
                       raise "Invalid $DiditSdkIosVariant '#{$DiditSdkIosVariant}'. Supported values: all, core, autodetection, nfc."
                     end
 didit_sdk_ios_pod += '-Location' if $DiditSdkIosLocationEnabled # only for workflows with a Location step
-didit_sdk_ios_podspec = 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.2/DiditSDK.podspec'
+didit_sdk_ios_podspec = 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.3/DiditSDK.podspec'
 
 target 'Runner' do
   use_frameworks!

@@ -1,3 +1,9 @@
+## 4.19.3
+
+All four verification packages use iOS 4.19.3 and Android 4.19.3. This update includes native camera fixes: on iPhone, "Try again" after a photo that could not be sent opens the camera without a delay, and on Android the camera is released at once when the app pauses or the step is left. The Dart API is unchanged.
+
+If you also use `didit_auth`, upgrade it to 0.1.5 and rebuild your app.
+
 ## 4.19.2
 
 All four verification packages use iOS 4.19.2 and Android 4.19.2. This update includes native camera fixes. The Dart API is unchanged.
